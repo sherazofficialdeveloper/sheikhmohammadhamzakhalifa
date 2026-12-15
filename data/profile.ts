@@ -7,15 +7,15 @@ export interface ProfileData {
   secondaryRoleDetail: string;
   location: string;
   hometown: string;
-  birthDate: string;
-  relationshipStatus: string;
-  languages: string[];
   work: Array<{
     organization: string;
     role: string;
-    period: string;
+    period?: string;
     description: string;
-    type: "business" | "government";
+    logoSrc: string;
+    logoAlt: string;
+    logoWidth: number;
+    logoHeight: number;
   }>;
   education: Array<{
     institution: string;
@@ -26,7 +26,15 @@ export interface ProfileData {
     src: string;
     alt: string;
     caption: string;
+    width: number;
+    height: number;
   }>;
+  publicServiceImage: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
   socials: {
     facebook: string;
     whatsapp: string;
@@ -47,9 +55,6 @@ export const PROFILE_DATA: ProfileData = {
   secondaryRoleDetail: "PMLN - MNA from NA/316",
   location: "Islamabad, Pakistan",
   hometown: "Jizan",
-  birthDate: "May 2001",
-  relationshipStatus: "Single",
-  languages: ["Urdu", "British English", "Judeo-Arabic", "Sindhi"],
 
   work: [
     {
@@ -57,14 +62,19 @@ export const PROFILE_DATA: ProfileData = {
       role: "Owner & CEO",
       period: "June 3, 2017 – Present",
       description: "Directing strategic vision, luxury automobile acquisitions, dealership operations, and corporate ventures at Hamza Motors Headquarters.",
-      type: "business"
+      logoSrc: "/images/hamza-motors-hq-logo.png",
+      logoAlt: "Hamza Motors HQ shield logo",
+      logoWidth: 855,
+      logoHeight: 768
     },
     {
       organization: "National Assembly of Pakistan",
-      role: "Former Member of National Assembly (PMLN - MNA from NA/316)",
-      period: "July 4, 2023 – Present",
-      description: "Represented constituency NA-316 in the National Assembly of Pakistan under the Pakistan Muslim League (N), participating in legislative proceedings and public service initiatives.",
-      type: "government"
+      role: "Former Member of the National Assembly",
+      description: "Served as a member of the National Assembly of Pakistan, representing constituency NA-316 under the Pakistan Muslim League (N).",
+      logoSrc: "/images/national-assembly-of-pakistan-emblem.png",
+      logoAlt: "National Assembly of Pakistan emblem",
+      logoWidth: 467,
+      logoHeight: 428
     }
   ],
 
@@ -82,29 +92,36 @@ export const PROFILE_DATA: ProfileData = {
   photos: [
     {
       id: "photo-1",
-      src: "/images/sheikh-hamza-podium.jpg",
-      alt: "Sheikh Mohammad Hamza Khalifa delivering a keynote address at the podium",
-      caption: "Keynote address and public discourse"
+      src: "/images/sheikh-mohammad-hamza-khalifa-portrait.jpg",
+      alt: "Sheikh Mohammad Hamza Khalifa in a traditional outfit at an official event",
+      caption: "Professional portrait",
+      width: 520,
+      height: 650
     },
     {
       id: "photo-2",
-      src: "/images/sheikh-hamza-portrait.jpg",
-      alt: "Sheikh Mohammad Hamza Khalifa executive portrait",
-      caption: "Executive Portrait — Owner & CEO, Hamza Motors - HQ"
+      src: "/images/sheikh-mohammad-hamza-khalifa-public-speaking.jpg",
+      alt: "Sheikh Mohammad Hamza Khalifa speaking at a podium",
+      caption: "Public speaking",
+      width: 1024,
+      height: 1024
     },
     {
       id: "photo-3",
-      src: "/images/sheikh-hamza-formal.jpg",
-      alt: "Sheikh Mohammad Hamza Khalifa formal traditional portrait",
-      caption: "Official executive and leadership portrait"
-    },
-    {
-      id: "photo-4",
-      src: "/images/sheikh-hamza-assembly.jpg",
-      alt: "Sheikh Mohammad Hamza Khalifa seated at official event with dignitary delegation",
-      caption: "High-level council gathering and delegation summit"
+      src: "/images/sheikh-mohammad-hamza-khalifa-professional-profile.jpg",
+      alt: "Sheikh Mohammad Hamza Khalifa in traditional formal attire",
+      caption: "Professional profile",
+      width: 450,
+      height: 560
     }
   ],
+
+  publicServiceImage: {
+    src: "/images/national-assembly-of-pakistan-public-service.png",
+    alt: "National Assembly of Pakistan emblem",
+    width: 386,
+    height: 460
+  },
 
   socials: {
     facebook: "https://www.facebook.com/share/1Kp9pTLXgr/",
@@ -113,7 +130,7 @@ export const PROFILE_DATA: ProfileData = {
   },
 
   overview: {
-    paragraph1: "Sheikh Mohammad Hamza Khalifa is a Pakistani business executive and former parliamentarian. He is the Owner and Chief Executive Officer of Hamza Motors - HQ, is based in Islamabad, Pakistan, and was born in May 2001.",
-    paragraph2: "He has also served in the National Assembly of Pakistan, representing NA-316 under the Pakistan Muslim League (N)."
+    paragraph1: "Sheikh Mohammad Hamza Khalifa is the Owner and Chief Executive Officer of Hamza Motors - HQ. He is based in Islamabad, Pakistan.",
+    paragraph2: "He previously served as a Member of the National Assembly of Pakistan, representing NA-316 under the Pakistan Muslim League (N)."
   }
 };

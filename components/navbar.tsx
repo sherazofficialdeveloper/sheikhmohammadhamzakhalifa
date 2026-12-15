@@ -48,7 +48,7 @@ export function Navbar() {
         </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden lg:flex items-center gap-8">
           {navLinks.map((link) => (
             <a
               key={link.label}
@@ -87,7 +87,7 @@ export function Navbar() {
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle navigation menu"
-            className="md:hidden p-2 rounded-lg text-[var(--text-primary)] hover:bg-[var(--card-subtle)] transition-colors"
+            className="lg:hidden p-2 rounded-lg text-[var(--text-primary)] hover:bg-[var(--card-subtle)] transition-colors"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -96,7 +96,7 @@ export function Navbar() {
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-b border-[var(--card-border)] bg-[var(--card-bg)] px-4 py-5 shadow-lg animate-in fade-in slide-in-from-top-2 duration-200">
+        <div className="lg:hidden border-b border-[var(--card-border)] bg-[var(--card-bg)] px-4 py-5 shadow-lg animate-in fade-in slide-in-from-top-2 duration-200">
           <nav className="flex flex-col gap-3">
             {navLinks.map((link) => (
               <a

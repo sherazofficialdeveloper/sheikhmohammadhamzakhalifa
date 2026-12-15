@@ -35,3 +35,18 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 # sheikhmohammadhamzakhalifa
+
+## Google Search Console
+
+1. Add `sheikhmohammadhamzakhalifa.com` as a **Domain property** in Google Search Console.
+2. Verify ownership by adding the DNS TXT record Search Console provides at the domain's DNS provider. Verification must be completed by the domain owner.
+3. After deploying the site on HTTPS, submit `https://sheikhmohammadhamzakhalifa.com/sitemap.xml` under **Sitemaps**.
+4. Use **URL Inspection** for `https://sheikhmohammadhamzakhalifa.com/`, confirm Google's selected canonical matches the declared canonical, and request indexing if appropriate.
+5. Review the Page indexing report for crawl/indexing issues. Check the Core Web Vitals report and test mobile layouts with Google's PageSpeed Insights.
+6. In **Performance**, review Web search queries and use the Search type filter to inspect Image search impressions and clicks.
+
+The site publishes crawlable biography text, canonical metadata, structured data, `robots.txt`, and an image sitemap. These steps do not submit or guarantee indexing; access to the verified Search Console property and a live deployment is required.
+
+## Developer attribution
+
+The footer links to a separate `/developer` profile with the supplied website-developer attribution and WhatsApp contact. The client profile's Person structured data remains separate from the developer's Person structured data.

@@ -1,18 +1,21 @@
 import { MetadataRoute } from "next";
+import { PROFILE_DATA } from "@/data/profile";
+import { SITE_URL } from "@/data/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: "https://sheikhmohammadhamzakhalifa.online",
-      lastModified: new Date(),
-      changeFrequency: "weekly",
+      url: SITE_URL,
       priority: 1.0,
       images: [
-        "https://sheikhmohammadhamzakhalifa.online/images/sheikh-hamza-podium.jpg",
-        "https://sheikhmohammadhamzakhalifa.online/images/sheikh-hamza-portrait.jpg",
-        "https://sheikhmohammadhamzakhalifa.online/images/sheikh-hamza-formal.jpg",
-        "https://sheikhmohammadhamzakhalifa.online/images/sheikh-hamza-assembly.jpg",
+        ...PROFILE_DATA.photos.map((photo) => `${SITE_URL}${photo.src}`),
+        ...PROFILE_DATA.work.map((item) => `${SITE_URL}${item.logoSrc}`),
+        `${SITE_URL}${PROFILE_DATA.publicServiceImage.src}`,
       ],
+    },
+    {
+      url: `${SITE_URL}/developer`,
+      priority: 0.2,
     },
   ];
 }

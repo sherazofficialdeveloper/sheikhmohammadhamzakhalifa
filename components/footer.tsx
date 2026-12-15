@@ -2,6 +2,8 @@
 
 import React from "react";
 import { ArrowUp } from "lucide-react";
+import Link from "next/link";
+import { DEVELOPER_DATA } from "@/data/developer";
 
 export function Footer() {
   const scrollToTop = () => {
@@ -17,6 +19,26 @@ export function Footer() {
           </h3>
           <p className="text-xs text-[var(--text-muted)] mt-0.5">
             Official Personal Profile
+          </p>
+          <p className="text-xs text-[var(--text-muted)] mt-2">
+            Developed by{" "}
+            <a
+              href={DEVELOPER_DATA.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] underline-offset-2 hover:underline"
+            >
+              {DEVELOPER_DATA.name}
+            </a>
+            <span className="mx-1.5" aria-hidden="true">
+              ·
+            </span>
+            <Link
+              href="/developer"
+              className="hover:text-[var(--text-primary)] underline-offset-2 hover:underline"
+            >
+              Developer profile
+            </Link>
           </p>
         </div>
 

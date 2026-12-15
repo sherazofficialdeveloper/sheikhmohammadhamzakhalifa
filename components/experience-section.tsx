@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Briefcase, Building, Landmark } from "lucide-react";
+import Image from "next/image";
 import { PROFILE_DATA } from "@/data/profile";
 
 export function ExperienceSection() {
@@ -15,42 +15,45 @@ export function ExperienceSection() {
           Work & Professional Experience
         </h2>
 
-        {/* Clean Vertical Timeline / Experience Cards */}
         <div className="space-y-4 sm:space-y-6">
-          {PROFILE_DATA.work.map((item, index) => (
+          {PROFILE_DATA.work.map((item) => (
             <div
               key={item.organization}
               className="p-5 sm:p-6 rounded-2xl border border-[var(--card-border)] bg-[var(--card-bg)] shadow-xs hover:border-[var(--text-muted)] transition-colors"
             >
-              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-2">
-                <div className="flex items-center gap-2.5">
-                  <div className="p-2 rounded-lg bg-[var(--card-subtle)] text-[var(--text-secondary)] shrink-0">
-                    {item.type === "business" ? (
-                      <Building className="w-4 h-4" />
-                    ) : (
-                      <Landmark className="w-4 h-4" />
+              <div className="flex items-start gap-3">
+                <div className="w-16 h-16 rounded-lg bg-[var(--card-subtle)] shrink-0 overflow-hidden flex items-center justify-center">
+                  <Image
+                    src={item.logoSrc}
+                    alt={item.logoAlt}
+                    width={item.logoWidth}
+                    height={item.logoHeight}
+                    sizes="64px"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                    <div>
+                      <h3 className="text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
+                        {item.organization}
+                      </h3>
+                      <p className="text-sm font-medium text-[var(--text-secondary)]">
+                        {item.role}
+                      </p>
+                    </div>
+                    {item.period && (
+                      <span className="text-xs sm:text-sm font-medium text-[var(--text-muted)] sm:text-right">
+                        {item.period}
+                      </span>
                     )}
                   </div>
-                  <div>
-                    <h3 className="text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
-                      {item.organization}
-                    </h3>
-                    <p className="text-sm font-medium text-[var(--text-secondary)]">
-                      {item.role}
-                    </p>
-                  </div>
+
+                  <p className="mt-3 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+                    {item.description}
+                  </p>
                 </div>
-
-                {/* Employment Period without calculated inaccurate durations */}
-                <span className="text-xs sm:text-sm font-medium text-[var(--text-muted)] sm:text-right mt-1 sm:mt-0 pl-10 sm:pl-0">
-                  {item.period}
-                </span>
               </div>
-
-              {/* Description */}
-              <p className="mt-3 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed pl-10 sm:pl-0">
-                {item.description}
-              </p>
             </div>
           ))}
         </div>

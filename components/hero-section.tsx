@@ -1,11 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
-import { Download, Check, MessageSquare, ArrowDown, MapPin, Building2 } from "lucide-react";
+import { Download, Check, MessageSquare, ArrowDown, MapPin } from "lucide-react";
 import { PROFILE_DATA } from "@/data/profile";
+import { SITE_URL } from "@/data/site";
 
 export function HeroSection() {
   const [downloadedVCard, setDownloadedVCard] = useState(false);
+  const [city, country] = PROFILE_DATA.location.split(", ");
 
   const downloadVCard = () => {
     const vcard = `BEGIN:VCARD
@@ -15,8 +17,8 @@ N:Khalifa;Mohammad;Hamza;Sheikh;
 TITLE:${PROFILE_DATA.primaryRoleTitle} - ${PROFILE_DATA.primaryRole}
 ORG:${PROFILE_DATA.primaryRole}
 NOTE:${PROFILE_DATA.secondaryRole} (${PROFILE_DATA.secondaryRoleDetail})
-ADR;TYPE=WORK:;;Karachi;Sindh;;Pakistan
-URL:https://sheikhmohammadhamzakhalifa.online
+ADR;TYPE=WORK:;;;${city};;;${country}
+URL:${SITE_URL}
 END:VCARD`;
 
     const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8;" });
@@ -39,7 +41,7 @@ END:VCARD`;
         <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-[var(--text-muted)] tracking-wide uppercase mb-3">
           <span className="flex items-center gap-1.5">
             <MapPin className="w-3.5 h-3.5 text-[var(--text-muted)]" />
-            Karachi, Pakistan
+            {PROFILE_DATA.location}
           </span>
           <span>•</span>
           <span>Executive Leadership</span>
@@ -88,7 +90,7 @@ END:VCARD`;
 
         {/* Short, Professionally Written Introduction */}
         <p className="mt-6 text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed max-w-3xl">
-          Sheikh Mohammad Hamza Khalifa is an entrepreneur, automotive enterprise leader, and former parliamentarian with a distinguished background in commercial executive leadership and public governance.
+          Sheikh Mohammad Hamza Khalifa is the Owner and CEO of Hamza Motors - HQ and previously served as a Member of the National Assembly of Pakistan.
         </p>
 
         {/* Executive Action CTAs */}

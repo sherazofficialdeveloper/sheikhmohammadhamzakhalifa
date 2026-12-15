@@ -38,7 +38,7 @@ export function ContactSection() {
     },
     {
       name: "Facebook",
-      subtitle: "Official Page",
+      subtitle: "Social profile",
       href: PROFILE_DATA.socials.facebook,
       icon: FacebookIcon,
     },

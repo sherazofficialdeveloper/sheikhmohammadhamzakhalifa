@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
-import { Maximize2, ChevronLeft, ChevronRight } from "lucide-react";
+import { Maximize2 } from "lucide-react";
 import { PROFILE_DATA } from "@/data/profile";
 
 interface PhotoGalleryProps {
@@ -10,7 +10,6 @@ interface PhotoGalleryProps {
 }
 
 export function PhotoGallery({ onSelectPhoto }: PhotoGalleryProps) {
-  const [activeTab, setActiveTab] = useState<number>(0);
   const photos = PROFILE_DATA.photos;
 
   return (
@@ -33,7 +32,6 @@ export function PhotoGallery({ onSelectPhoto }: PhotoGalleryProps) {
           </div>
         </div>
 
-        {/* Desktop Layout: 3 Balanced Large Photos in a Grid + 4th accessible via tab/toggle */}
         <div className="hidden md:grid md:grid-cols-3 gap-4">
           {photos.slice(0, 3).map((photo, index) => (
             <div
@@ -45,9 +43,10 @@ export function PhotoGallery({ onSelectPhoto }: PhotoGalleryProps) {
                 <Image
                   src={photo.src}
                   alt={photo.alt}
-                  fill
-                  priority={index === 0}
-                  className="object-cover object-top transition-transform duration-500 group-hover:scale-102"
+                  width={photo.width}
+                  height={photo.height}
+                  fetchPriority={index === 0 ? "high" : undefined}
+                  className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-102"
                   sizes="(max-width: 1024px) 33vw, 360px"
                 />
 
@@ -67,21 +66,6 @@ export function PhotoGallery({ onSelectPhoto }: PhotoGalleryProps) {
           ))}
         </div>
 
-        {/* 4th Photo Banner Link / Extra preview on desktop */}
-        <div className="hidden md:flex items-center justify-between mt-3 px-4 py-3 rounded-xl border border-[var(--card-border)] bg-[var(--card-subtle)] text-xs text-[var(--text-secondary)]">
-          <span>
-            Additional archival photo available: <strong>High-Level Council & Delegation Summit</strong>
-          </span>
-          <button
-            onClick={() => onSelectPhoto(3)}
-            className="font-medium text-[var(--text-primary)] hover:underline inline-flex items-center gap-1"
-          >
-            <span>View 4th Photo</span>
-            <Maximize2 className="w-3 h-3" />
-          </button>
-        </div>
-
-        {/* Mobile Layout: Clean horizontal swipe gallery with scroll snap */}
         <div className="md:hidden flex gap-3 overflow-x-auto no-scrollbar snap-x snap-mandatory py-1">
           {photos.map((photo, index) => (
             <div
@@ -93,9 +77,10 @@ export function PhotoGallery({ onSelectPhoto }: PhotoGalleryProps) {
                 <Image
                   src={photo.src}
                   alt={photo.alt}
-                  fill
-                  priority={index === 0}
-                  className="object-cover object-top"
+                  width={photo.width}
+                  height={photo.height}
+                  fetchPriority={index === 0 ? "high" : undefined}
+                  className="absolute inset-0 h-full w-full object-cover object-top"
                   sizes="82vw"
                 />
 
