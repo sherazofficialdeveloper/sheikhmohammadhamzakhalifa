@@ -28,6 +28,7 @@ export interface ProfileData {
     caption: string;
     width: number;
     height: number;
+    objectFit?: "contain" | "cover";
   }>;
   publicServiceImage: {
     src: string;
@@ -108,11 +109,12 @@ export const PROFILE_DATA: ProfileData = {
     },
     {
       id: "photo-3",
-      src: "/images/sheikh-mohammad-hamza-khalifa-professional-profile.jpg",
-      alt: "Sheikh Mohammad Hamza Khalifa in traditional formal attire",
-      caption: "Professional profile",
-      width: 450,
-      height: 560
+      src: "/images/sheikh-mohammad-hamza-khalifa-full-event.jpg",
+      alt: "Sheikh Mohammad Hamza Khalifa seated at a gathering with other attendees",
+      caption: "Seated at a public gathering",
+      width: 870,
+      height: 1024,
+      objectFit: "contain"
     }
   ],
 

@@ -46,7 +46,7 @@ export function PhotoGallery({ onSelectPhoto }: PhotoGalleryProps) {
                   width={photo.width}
                   height={photo.height}
                   fetchPriority={index === 0 ? "high" : undefined}
-                  className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-102"
+                  className={`absolute inset-0 h-full w-full ${photo.objectFit === "contain" ? "object-contain" : "object-cover object-top"} transition-transform duration-500 group-hover:scale-102`}
                   sizes="(max-width: 1024px) 33vw, 360px"
                 />
 
@@ -80,7 +80,7 @@ export function PhotoGallery({ onSelectPhoto }: PhotoGalleryProps) {
                   width={photo.width}
                   height={photo.height}
                   fetchPriority={index === 0 ? "high" : undefined}
-                  className="absolute inset-0 h-full w-full object-cover object-top"
+                  className={`absolute inset-0 h-full w-full ${photo.objectFit === "contain" ? "object-contain" : "object-cover object-top"}`}
                   sizes="82vw"
                 />
 
