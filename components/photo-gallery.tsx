@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import { Maximize2 } from "lucide-react";
 import { PROFILE_DATA } from "@/data/profile";
 
@@ -40,12 +39,14 @@ export function PhotoGallery({ onSelectPhoto }: PhotoGalleryProps) {
               className="group cursor-pointer flex flex-col"
             >
               <div className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden border border-[var(--card-border)] bg-[var(--card-subtle)] shadow-xs transition-all duration-300 group-hover:border-[var(--text-muted)] group-hover:shadow-md">
-                <Image
+                <img
                   src={photo.src}
+                  srcSet={photo.srcSet}
                   alt={photo.alt}
                   width={photo.width}
                   height={photo.height}
-                  fetchPriority={index === 0 ? "high" : undefined}
+                  loading={index === 0 ? "eager" : "lazy"}
+                  fetchPriority={index === 0 ? "high" : "auto"}
                   className={`absolute inset-0 h-full w-full ${photo.objectFit === "contain" ? "object-contain" : "object-cover object-top"} transition-transform duration-500 group-hover:scale-102`}
                   sizes="(max-width: 1024px) 33vw, 360px"
                 />
@@ -74,12 +75,14 @@ export function PhotoGallery({ onSelectPhoto }: PhotoGalleryProps) {
               className="shrink-0 snap-start w-[82vw] max-w-[320px] group cursor-pointer flex flex-col"
             >
               <div className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden border border-[var(--card-border)] bg-[var(--card-subtle)] shadow-xs">
-                <Image
+                <img
                   src={photo.src}
+                  srcSet={photo.srcSet}
                   alt={photo.alt}
                   width={photo.width}
                   height={photo.height}
-                  fetchPriority={index === 0 ? "high" : undefined}
+                  loading={index === 0 ? "eager" : "lazy"}
+                  fetchPriority={index === 0 ? "high" : "auto"}
                   className={`absolute inset-0 h-full w-full ${photo.objectFit === "contain" ? "object-contain" : "object-cover object-top"}`}
                   sizes="82vw"
                 />

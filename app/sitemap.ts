@@ -7,14 +7,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: SITE_URL,
       priority: 1.0,
-      images: [
-        ...PROFILE_DATA.photos.map((photo) => `${SITE_URL}${photo.src}`),
-        ...PROFILE_DATA.work.map((item) => `${SITE_URL}${item.logoSrc}`),
-        `${SITE_URL}${PROFILE_DATA.publicServiceImage.src}`,
-      ],
+      images: PROFILE_DATA.photos.map((photo) => `${SITE_URL}${photo.src}`),
     },
     {
-      url: `${SITE_URL}/developer`,
+      url: `${SITE_URL}/photos/`,
+      priority: 0.8,
+      images: PROFILE_DATA.photos.map((photo) => `${SITE_URL}${photo.src}`),
+    },
+    {
+      url: `${SITE_URL}/developer/`,
       priority: 0.2,
     },
   ];

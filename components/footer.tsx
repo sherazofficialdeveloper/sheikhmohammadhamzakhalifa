@@ -34,7 +34,7 @@ export function Footer() {
               ·
             </span>
             <Link
-              href="/developer"
+              href="/developer/"
               className="hover:text-[var(--text-primary)] underline-offset-2 hover:underline"
             >
               Developer profile

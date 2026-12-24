@@ -60,6 +60,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <link
+          rel="preload"
+          as="image"
+          href={PROFILE_DATA.photos[0].src}
+          imageSrcSet={PROFILE_DATA.photos[0].srcSet}
+          imageSizes="(max-width: 1024px) 33vw, 360px"
+          type="image/webp"
+        />
+      </head>
       <body className="min-h-screen flex flex-col bg-[var(--background)] text-[var(--foreground)] antialiased transition-colors duration-200">
         <ThemeProvider>{children}</ThemeProvider>
       </body>

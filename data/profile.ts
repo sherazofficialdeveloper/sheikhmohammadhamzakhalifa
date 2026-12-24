@@ -29,6 +29,7 @@ export interface ProfileData {
     width: number;
     height: number;
     objectFit?: "contain" | "cover";
+    srcSet: string;
   }>;
   publicServiceImage: {
     src: string;
@@ -93,28 +94,31 @@ export const PROFILE_DATA: ProfileData = {
   photos: [
     {
       id: "photo-1",
-      src: "/images/sheikh-mohammad-hamza-khalifa-portrait.jpg",
+      src: "/images/sheikh-mohammad-hamza-khalifa-portrait.webp",
       alt: "Sheikh Mohammad Hamza Khalifa in a traditional outfit at an official event",
       caption: "Professional portrait",
       width: 520,
-      height: 650
+      height: 650,
+      srcSet: "/images/variants/sheikh-mohammad-hamza-khalifa-portrait-320.webp 320w, /images/variants/sheikh-mohammad-hamza-khalifa-portrait-520.webp 520w"
     },
     {
       id: "photo-2",
-      src: "/images/sheikh-mohammad-hamza-khalifa-public-speaking.jpg",
+      src: "/images/sheikh-mohammad-hamza-khalifa-public-speaking.webp",
       alt: "Sheikh Mohammad Hamza Khalifa speaking at a podium",
       caption: "Public speaking",
       width: 1024,
-      height: 1024
+      height: 1024,
+      srcSet: "/images/variants/sheikh-mohammad-hamza-khalifa-public-speaking-320.webp 320w, /images/variants/sheikh-mohammad-hamza-khalifa-public-speaking-640.webp 640w, /images/variants/sheikh-mohammad-hamza-khalifa-public-speaking-1024.webp 1024w"
     },
     {
       id: "photo-3",
-      src: "/images/sheikh-mohammad-hamza-khalifa-full-event.jpg",
+      src: "/images/sheikh-mohammad-hamza-khalifa-full-event.webp",
       alt: "Sheikh Mohammad Hamza Khalifa seated at a gathering with other attendees",
       caption: "Seated at a public gathering",
       width: 870,
       height: 1024,
-      objectFit: "contain"
+      objectFit: "contain",
+      srcSet: "/images/variants/sheikh-mohammad-hamza-khalifa-full-event-320.webp 320w, /images/variants/sheikh-mohammad-hamza-khalifa-full-event-640.webp 640w, /images/variants/sheikh-mohammad-hamza-khalifa-full-event-870.webp 870w"
     }
   ],
 

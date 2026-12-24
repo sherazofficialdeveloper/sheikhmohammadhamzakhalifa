@@ -31,6 +31,17 @@ const jsonLd = {
       },
     },
     {
+      "@type": "ImageObject",
+      "@id": `${SITE_URL}${PROFILE_DATA.photos[0].src}#image`,
+      url: `${SITE_URL}${PROFILE_DATA.photos[0].src}`,
+      contentUrl: `${SITE_URL}${PROFILE_DATA.photos[0].src}`,
+      name: "Sheikh Mohammad Hamza Khalifa professional portrait",
+      description: PROFILE_DATA.photos[0].alt,
+      width: PROFILE_DATA.photos[0].width,
+      height: PROFILE_DATA.photos[0].height,
+      inLanguage: "en",
+    },
+    {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       url: SITE_URL,
@@ -58,6 +69,9 @@ const jsonLd = {
       },
       mainEntity: {
         "@id": `${SITE_URL}/#person`,
+      },
+      primaryImageOfPage: {
+        "@id": `${SITE_URL}${PROFILE_DATA.photos[0].src}#image`,
       },
     },
   ],

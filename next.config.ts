@@ -1,17 +1,22 @@
 import type { NextConfig } from "next";
 import { SITE_URL } from "./data/site";
 
-const canonicalHost = new URL(SITE_URL).host;
-
 const nextConfig: NextConfig = {
   /* config options here */
+  trailingSlash: true,
   cacheComponents: true,
   partialPrefetching: true,
   async redirects() {
     return [
       {
         source: "/:path*",
-        has: [{ type: "host", value: `www.${canonicalHost}` }],
+        has: [{ type: "host", value: "sheikhmohammadhamzakhalifa.online" }],
+        destination: `${SITE_URL}/:path*`,
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "sheikhmohammadhamzakhalifa.com" }],
         destination: `${SITE_URL}/:path*`,
         permanent: true,
       },
@@ -20,6 +25,19 @@ const nextConfig: NextConfig = {
         has: [{ type: "host", value: "dhamzakhalifa.vercel.app" }],
         destination: `${SITE_URL}/:path*`,
         permanent: true,
+      },
+    ];
+  },
+  async headers() {
+    return [
+      {
+        source: "/images/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
       },
     ];
   },
