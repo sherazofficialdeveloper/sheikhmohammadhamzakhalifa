@@ -67,6 +67,9 @@ const jsonLd = {
       about: {
         "@id": `${SITE_URL}/#person`,
       },
+      mainEntity: {
+        "@id": `${SITE_URL}/#person`,
+      },
       hasPart: imageObjects,
     },
     ...imageObjects,

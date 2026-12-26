@@ -40,6 +40,7 @@ export interface ProfileData {
   socials: {
     facebook: string;
     whatsapp: string;
+    whatsappPhone: string;
     email: string;
   };
   overview: {
@@ -132,6 +133,7 @@ export const PROFILE_DATA: ProfileData = {
   socials: {
     facebook: "https://www.facebook.com/share/1Kp9pTLXgr/",
     whatsapp: "https://wa.me/923028044408?text=Hello%20Sheikh%20Mohammad%20Hamza%20Khalifa",
+    whatsappPhone: "+923028044408",
     email: "smhk.official@gmail.com"
   },
 

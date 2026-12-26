@@ -1,10 +1,12 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { Sun, Moon, Menu, X, ArrowUpRight } from "lucide-react";
 import { useTheme } from "./theme-context";
 
 export function Navbar() {
+  const pathname = usePathname();
   const { theme, toggleTheme } = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -18,12 +20,12 @@ export function Navbar() {
   }, []);
 
   const navLinks = [
-    { label: "Home", href: "#home" },
+    { label: "Home", href: pathname === "/" ? "#home" : "/#home" },
     { label: "Photos", href: "/photos/" },
-    { label: "About", href: "#about" },
-    { label: "Experience", href: "#experience" },
-    { label: "Education", href: "#education" },
-    { label: "Contact", href: "#contact" },
+    { label: "About", href: pathname === "/" ? "#about" : "/#about" },
+    { label: "Experience", href: pathname === "/" ? "#experience" : "/#experience" },
+    { label: "Education", href: pathname === "/" ? "#education" : "/#education" },
+    { label: "Contact", href: "/contact/" },
   ];
 
   return (
@@ -37,7 +39,7 @@ export function Navbar() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
         {/* Brand Name */}
         <a
-          href="#home"
+          href={pathname === "/" ? "#home" : "/"}
           className="group flex flex-col text-left focus:outline-hidden"
         >
           <span className="text-base sm:text-lg font-semibold tracking-tight text-[var(--text-primary)] transition-colors group-hover:opacity-80">
@@ -64,7 +66,7 @@ export function Navbar() {
         {/* Right Action: Theme toggle + Contact CTA */}
         <div className="flex items-center gap-3">
           <a
-            href="#contact"
+            href="/contact/"
             className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-[var(--accent-primary)] text-[var(--accent-contrast)] hover:opacity-90 transition-opacity"
           >
             <span>Inquiries</span>
@@ -111,7 +113,7 @@ export function Navbar() {
             ))}
             <div className="pt-2 border-t border-[var(--card-border)] mt-1">
               <a
-                href="#contact"
+                href="/contact/"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center justify-center gap-1.5 w-full py-2.5 rounded-lg text-sm font-medium bg-[var(--accent-primary)] text-[var(--accent-contrast)]"
               >

@@ -96,7 +96,7 @@ END:VCARD`;
         {/* Executive Action CTAs */}
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <a
-            href="#contact"
+            href="/contact/"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium bg-[var(--accent-primary)] text-[var(--accent-contrast)] hover:opacity-90 transition-opacity"
           >
             <MessageSquare className="w-4 h-4" />

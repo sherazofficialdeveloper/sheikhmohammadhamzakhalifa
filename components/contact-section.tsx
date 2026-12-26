@@ -32,7 +32,7 @@ export function ContactSection() {
   const socialLinks = [
     {
       name: "WhatsApp",
-      subtitle: "Direct Message",
+      subtitle: `WhatsApp · ${PROFILE_DATA.socials.whatsappPhone}`,
       href: PROFILE_DATA.socials.whatsapp,
       icon: WhatsAppIcon,
     },
@@ -96,9 +96,12 @@ export function ContactSection() {
               <span className="text-xs font-medium text-[var(--text-muted)] block">
                 Executive & Official Inquiries
               </span>
-              <span className="text-sm sm:text-base font-medium text-[var(--text-primary)]">
+              <a
+                href={`mailto:${PROFILE_DATA.socials.email}`}
+                className="text-sm sm:text-base font-medium text-[var(--text-primary)] hover:underline"
+              >
                 {PROFILE_DATA.socials.email}
-              </span>
+              </a>
             </div>
           </div>
 

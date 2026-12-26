@@ -15,6 +15,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: PROFILE_DATA.photos.map((photo) => `${SITE_URL}${photo.src}`),
     },
     {
+      url: `${SITE_URL}/contact/`,
+      priority: 0.7,
+    },
+    {
       url: `${SITE_URL}/developer/`,
       priority: 0.2,
     },

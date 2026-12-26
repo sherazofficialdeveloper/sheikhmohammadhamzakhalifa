@@ -10,15 +10,39 @@ const jsonLd = {
       "@type": "Person",
       "@id": `${SITE_URL}/#person`,
       name: PROFILE_DATA.name,
+      alternateName: PROFILE_DATA.nativeName,
       description:
         "Sheikh Mohammad Hamza Khalifa is the Owner and Chief Executive Officer of Hamza Motors - HQ and a former Member of the National Assembly of Pakistan. He is based in Islamabad, Pakistan.",
       url: SITE_URL,
       image: `${SITE_URL}${PROFILE_DATA.photos[0].src}`,
       jobTitle: "Owner and Chief Executive Officer",
+      email: PROFILE_DATA.socials.email,
+      telephone: PROFILE_DATA.socials.whatsappPhone,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Islamabad",
+        addressCountry: "PK",
+      },
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "Business and public inquiries",
+        email: PROFILE_DATA.socials.email,
+        telephone: PROFILE_DATA.socials.whatsappPhone,
+        url: PROFILE_DATA.socials.whatsapp,
+      },
       worksFor: {
-        "@type": "Organization",
+        "@id": `${SITE_URL}/#hamza-motors-hq`,
         name: PROFILE_DATA.primaryRole,
       },
+      alumniOf: PROFILE_DATA.education.map((item) => ({
+        "@type": "EducationalOrganization",
+        name: item.institution,
+      })),
+      knowsAbout: [
+        "Automotive business",
+        "Business leadership",
+        "Public service in Pakistan",
+      ],
       hasOccupation: {
         "@type": "Occupation",
         name: PROFILE_DATA.secondaryRole,
@@ -28,6 +52,18 @@ const jsonLd = {
       homeLocation: {
         "@type": "Place",
         name: PROFILE_DATA.location,
+      },
+      subjectOf: [
+        { "@id": `${SITE_URL}/photos/#page` },
+        { "@id": `${SITE_URL}/contact/#contact-page` },
+      ],
+    },
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#hamza-motors-hq`,
+      name: PROFILE_DATA.primaryRole,
+      employee: {
+        "@id": `${SITE_URL}/#person`,
       },
     },
     {
